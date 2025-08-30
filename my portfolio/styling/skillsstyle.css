@@ -1,0 +1,52 @@
+#container1 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content:space-between;
+    align-items:center;
+    gap: 30px;
+    padding: 30px;
+    width:1900px;
+    margin:0 auto;
+}
+
+.skill-category {
+    background-color: rgb(222, 231, 169);
+    width: 500px;
+    height: 200px;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    list-style-type: none;
+    margin-bottom: 20px;
+    transition: all 0.3s ease-in-out;
+    font-size:20px;
+}
+
+.skill-category span {
+    display: block;
+    font-size: 30px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.skill-category li {
+    font-size: 1.1rem;
+    color: #555;
+    margin: 5px 0;
+}
+
+.skill-category li:hover {
+    color: #2c3e50;
+    cursor: pointer;
+}
+
+.skill-category:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+p{
+    font-size:50px;
+    margin-top:50px;
+}

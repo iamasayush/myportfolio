@@ -1,0 +1,59 @@
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+}
+
+#header {
+    text-align: center;
+}
+
+h1 {
+    font-size: 36px;
+    color: #004080;
+}
+
+h2 {
+    font-size: 22px;
+    font-weight: 400;
+    color: #555;
+}
+
+section {
+    margin-bottom: 50px;
+}
+
+h3 {
+    font-size: 24px;
+    color: #004080;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 6px;
+}
+
+h4 {
+    font-size: 20px;
+    color: #004080;
+}
+
+p {
+    font-size: 16px;
+    margin: 14px 0;
+    text-align:justify;
+}
+
+.list{
+    padding-left: 25px;
+}
+
+.list li{
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+strong {
+    font-weight: 600;
+    color: #333;
+}
+
+span,pre,table{
+    font-size:16px;
+}

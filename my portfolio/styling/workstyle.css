@@ -1,0 +1,56 @@
+h1{
+    text-align:center;
+    font-size:70px;
+    margin-bottom:100px;
+}
+
+.container1{
+    display:flex;
+    justify-content:space-between;
+    width:1900px;
+    gap:50px;
+    margin:0 auto;
+    text-align:justify;
+}
+
+heading{
+    font-size:40px;
+    margin-bottom:50px;
+}
+
+.container2,p{
+    font-size:20px;
+    text-align:justify;
+    
+}
+
+.container2 li{
+    margin-bottom:20px;
+}
+
+hr{
+    width:1860px;
+}
+
+#lines{
+    display:flex;
+}
+
+#line1{
+    border-left:2px solid black;
+    height:100px;
+    margin-left:80px;
+}
+
+#line2{
+    border-left:2px solid black;
+    height:100px;
+    margin-left:1010px;
+}
+
+img{
+    width:50px;
+    height:50px;
+    margin-right:50px;
+    cursor:pointer;
+}

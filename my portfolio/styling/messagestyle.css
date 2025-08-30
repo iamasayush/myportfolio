@@ -1,0 +1,19 @@
+h1{
+    font-family:calibri;
+    font-size:70px;
+    text-align:center;
+}
+.container{
+    font-family:calibri;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    font-size:25px;
+    width:1300px;
+    margin:0 auto;
+    text-align:justify;
+}
+.name{
+    text-align:right;
+    font-size:50px;
+}

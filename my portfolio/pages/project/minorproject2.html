@@ -1,0 +1,119 @@
+<div id="header">
+        <h1>Minor Project 2<sup>nd</sup></h1>
+        <h2>Water Quality Monitoring System Using Arduino and Turbidity Sensor</h2>
+    </div>
+
+    <section>
+        <h3>1. Introduction</h3>
+        <p>Water pollution is a major environmental issue worldwide. 
+            Monitoring water quality is essential in industries, agriculture, and environmental science.
+            One important parameter is turbidity, 
+            which refers to the cloudiness or haziness of a fluid caused by large numbers of individual particles.</p>
+
+        <p>This project uses an Arduino microcontroller and a 
+            turbidity sensor to design a low-cost system to measure the turbidity of water in real-time. 
+            It helps in determining whether water is clean, slightly polluted, or highly polluted.</p>
+    </section>
+
+    <section>
+        <h3>2. Objectives</h3>
+            <ul class="list">
+                <li>To detect the turbidity level of water using a sensor.</li>
+                <li>To convert the sensor reading into meaningful data using Arduino.</li>
+                <li>To display turbidity on a Serial Monitor or LCD.</li>
+                <li>To build an affordable and compact water quality monitoring system.</li>
+            </ul>
+    </section>
+
+    <section>
+        <h3>3. Components Used</h3>
+        <table>
+        <tr><th>Component</th><th>Description</th></tr>
+        <tr><td>Arduino Uno</td><td>Microcontroller that processes data from the sensor.</td></tr>
+        <tr><td>Turbidity Sensor</td><td>Measures the cloudiness of water using light scattering.</td></tr>
+        <tr><td>16x2 LCD with I2C Module</td><td>Displays turbidity readings.</td></tr>
+        <tr><td>Resistors (10KΩ)</td><td>Used for voltage division or pull-up configurations.</td></tr>
+        <tr><td>Jumper Wires</td><td>Connect components on the breadboard.</td></tr>
+        </table>
+    </section>
+
+    <section>
+        <h3>4. Component Description</h3>
+        <p><strong>Arduino Uno</strong> An open-source microcontroller board based on the ATmega328P. 
+            It reads sensor input, processes the signal, and outputs data to display or storage devices.</p>
+            <img src="../../images/arduinouno.jpg">  
+
+        <p><strong>Turbidity Sensor:</strong> This sensor contains an IR LED and photodiode. 
+            When water passes through the probe:</p>
+            <img src="../../images/turbiditysensor.jpg">  
+
+        <ul class="list">
+            <li>Clear water allows more light to reach the diode.</li>
+            <li>Cloudy water scatters light, reducing the received signal.</li>
+        </ul>
+
+        <p>It outputs an analog voltage corresponding to the turbidity.</p>
+        <p><strong>LCD Display (16x2):</strong> Used to show real-time turbidity levels in NTU 
+            (Nephelometric Turbidity Units) or a status (Clean/Cloudy/Dirty).</p>
+            <img src="../../images/lcd.jpg">  
+    </section>
+
+    <section>
+        <h3>5. Working Principle</h3>
+        <ol class="list">
+            <li>Water passes in front of the turbidity sensor probe.</li>
+            <li>IR light is scattered depending on the number of particles in the water.</li>
+            <li>The photodiode receives the light and converts it into voltage.</li>
+            <li>Arduino reads the analog voltage and converts it into NTU using a calibration formula.</li>
+            <li>The turbidity value is displayed on the LCD or sent to the Serial Monitor.</li>
+        </ol>
+    </section>
+
+    <section>
+        <h3>6. Arduino Code (Basic Version)</h3>
+        <pre>
+        int turbidityPin = A0;
+        float sensorValue = 0;
+
+        void setup() {
+        Serial.begin(9600);
+        }
+
+        void loop() {
+        sensorValue = analogRead(turbidityPin);
+        
+        float voltage = sensorValue * (5.0 / 1023.0);
+        
+        // Convert voltage to NTU (you must calibrate this yourself)
+        float turbidityNTU = 3000 * voltage;  // Example formula
+
+        Serial.print("Turbidity (NTU): ");
+        Serial.println(turbidityNTU);
+
+        delay(1000); // 1 second delay
+        }
+        </pre>
+    </section>
+
+    <section>
+        <h3>7. Applications</h3>
+        <ul class="list">
+        <li>Drinking water quality monitoring</li>
+        <li>Industrial wastewater analysis</li>
+        <li>Aquariums and fish farming</li>
+        <li>Environmental and field research</li>
+        <li>Smart irrigation systems</li>
+        <li>School and college science projects</li>
+        </ul>
+    </section>
+
+    <section>
+        <h3>8. Advantages</h3>
+        <ul class="list">
+            <li>Low cost and easy to build</li>
+            <li>Real-time monitoring</li>
+            <li>Compact and portable</li>
+            <li>Can be upgraded with IoT features</li>
+        </ul>
+    </section>
+</div>

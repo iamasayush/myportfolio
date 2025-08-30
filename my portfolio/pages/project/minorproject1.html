@@ -1,0 +1,177 @@
+<div id="header">
+        <h1>Minor Project 1<sup>st</sup></h1>
+        <h2>5V AC to DC Power Supply with LED Blinker Using NE555 Timer</h2>
+    </div>
+
+    <section>
+        <h3>1. Introduction</h3>
+        <p>
+            The goal of this project is to design a 5V DC power supply from an AC source and utilize 
+            it to power an NE555 timer circuit that controls the blinking of two LEDs. 
+            The red and green LEDs blink alternately, offering a simple yet effective demonstration 
+            of how an oscillator circuit works with LEDs. By integrating both the power supply and the blinker 
+            circuit, the project demonstrates a complete, self-sustaining system.
+        </p>
+        <p>
+            This project is not only about creating a functional circuit but also involves testing and validating 
+            the design using tools like TINA for simulation and Proteus for PCB design. The result is an optimized0 
+            design for both a power supply and an LED control circuit, ready for real-world implementation.
+        </p>
+
+    </section>
+
+    <section>
+        <h3>2. Components Used</h3>
+
+        <h4>2.1. 5V AC to DC Power Supply</h4>
+         <p>To power the entire system, I used a 5V AC to DC power supply. 
+            The components involved in this part of the system are:</p>
+
+        <ul class="list">
+            <li><strong>Transformer:</strong>Steps down the AC input voltage 
+                (typically from 110V AC or 220V AC) to 5V AC.</li>
+            <img src="../../images/transformer.jpg">  
+
+            <li><strong>Bridge Rectifier:</strong> Consists of four diodes arranged in a bridge configuration. 
+                This component converts the AC signal into pulsating DC.</li>
+            <img src="../../images/bridgerectifier.jpg">  
+
+            <li><strong>Capacitor Filter:</strong>A filter capacitor smooths out the ripples from the rectified signal, 
+                turning the pulsating DC into a relatively smooth DC.:</li>
+            <img src="../../images/capacitor.jpg">  
+
+            <li><strong>Voltage Regulator (LM7805)</strong> Ensures the output remains a stable 5V DC, which is ideal for 
+                powering both the NE555 timer and the LED blinker circuit.</li>
+                <img src="../../images/lm7805.jpg">  
+        </ul>
+
+        <h4>2.2. NE555 Timer IC (Astable Mode)</h4>
+        <p>The NE555 timer is at the heart of the blinking circuit. 
+            It is configured in astable mode to generate a continuous pulse signal. 
+            The components associated with the NE555 timer include:</p>
+
+        <ul class="list">
+            <li><strong>Resistors (R1 and R2):</strong>These two resistors set the timing interval for the NE555, 
+                which controls how fast the LED blinkers alternate.</li>
+                <img src="../../images/resistor.jpg">  
+
+            <li><strong>Capacitor (C1):</strong> The capacitor controls the charge/discharge cycle, 
+                determining the frequency of oscillation.</li>
+                <img src="../../images/capacitor.jpg">  
+
+            <li><strong>NE555 Timer:</strong>In astable mode, the NE555 generates a square wave output, 
+                alternating between high and low states.</li>
+                <img src="../../images/ne555.jpg">  
+
+        </ul>
+        <p>This output from the NE555 is used to drive the red and green LEDs alternately.</p>
+
+        <h4>2.3. Red and Green LEDs</h4>
+
+        <p>I used two LEDs — red and green — to demonstrate a dual blinking effect. 
+            The LEDs are connected to the output of the NE555 timer and alternate between 
+            on and off depending on the high and low states of the output.</p>
+
+        <ul class="list">
+            <li>Red LED lights up when NE555 output is high.</li>
+            <li>Green LED lights up when output is low.</li>
+            <li>Current-limiting resistors (330Ω–1kΩ) are used with each LED.</li>
+        </ul>
+
+        <p>Resistors are used in series with each LED to limit the current and prevent damage. 
+            The value of these resistors is typically between 330Ω and 1kΩ to 
+            ensure that the LEDs operate at safe brightness levels.</p>
+
+    </section>
+
+    <section>
+        <h3>3. Working of the Circuit</h3>
+
+        <h4>3.1. Power Supply Operation</h4>
+        <p>The AC to DC power supply operates as follows:</p>
+        <ol class="list">
+            <li><strong>Step-down Transformer:</strong> The transformer takes high-voltage 
+                AC (either 110V or 220V) and steps it down to 5V AC.</li>
+
+            <li><strong>Bridge Rectifier</strong> The AC voltage is then passed through a bridge rectifier circuit. 
+                This setup uses four diodes arranged in a bridge to convert the AC waveform into pulsating DC.</li>
+
+            <li><strong>Filtering with Capacitor:</strong> A capacitor smooths out the 
+                fluctuations (ripples) in the DC voltage.</li>
+
+            <li><strong>Voltage Regulation:</strong> The LM7805 voltage regulator then ensures that 
+                the output voltage is stabilized at 5V DC, providing a reliable power source for the NE555 timer and LEDs.</li>
+        </ol>
+
+        <h4>3.2. NE555 Timer Circuit</h4>
+        <span>The NE555 timer operates in astable mode, meaning it continuously oscillates between high and low states, 
+            creating a square wave signal. This signal is used to control the LEDs, ensuring they blink alternately:</span>
+
+        <ul class="list">
+            <li>Resistors (R1 and R2) and Capacitor (C1) set the timing of the oscillations. 
+                The frequency of blinking is calculated based on the values of these components.</li>
+            <li>When the NE555 output is high, it supplies 5V DC to the red LED, turning it on.</li>
+            <li>When the NE555 output is low, the green LED is powered, turning it on, and the red LED turns off.</li>
+            <li>The timing cycle repeats, causing the LEDs to alternate on and off at a regular interval.</li>
+        </ul>
+
+        <h4>3.3. LED Blinker Circuit</h4>
+        <p>
+            The LEDs blink alternately based on the high and low states of the NE555 timer. 
+            The timing interval (blink rate) can be adjusted by changing the values of R1, R2, and C1. 
+            For example, the NE555 may blink the LEDs once every second (1 Hz) or faster/slower depending on the desired effect.
+        </p>
+    </section>
+
+    <section>
+        <h3>4. Simulation and Design Tools</h3>
+
+        <h4>4.1. TINA Simulation</h4>
+        <span>To verify the functionality of the circuit, I used TINA for simulating the entire system:</span>
+        <ul class="list">
+            <li><strong>Power Supply Simulation:</strong> I tested the AC to DC conversion process, 
+                making sure the output was a stable 5V DC.</li>
+
+            <li><strong>NE555 Timer Simulation</strong>I simulated the NE555 timer in astable mode, 
+                ensuring that it produced a reliable pulse signal that alternated the LEDs.</li>
+
+            <li><strong>LED Blinker Behavior</strong> In TINA, I checked the blinking behavior of the red and green LEDs, 
+                confirming that the alternating on-off pattern functioned as expected.</li>
+        </ul>
+
+        <h4>4.2. Proteus PCB Design</h4>
+        <span>After successful simulation, I used Proteus for PCB design:</span>
+        <ul class="list">
+            <li><strong>Component Placement</strong>I arranged the NE555 timer, LEDs, resistors, 
+                and capacitors on the PCB layout in Proteus.</li>
+
+            <li><strong>Routing:</strong> I carefully routed the PCB traces to ensure that all 
+                components were properly connected, with adequate space and clearances.</li>
+
+            <li><strong>Simulation in Proteus:</strong> Before finalizing the design, 
+                I simulated the behavior of the NE555 timer and LEDs on the PCB in Proteus, 
+                verifying that the LEDs blinked alternately.</li>
+        </ul>
+        <span>The final Gerber files generated from Proteus can now be used to 
+            create a physical PCB for real-world implementation.</span>
+
+    </section>
+
+    <section>
+        <h3>5. Applications and Use Cases</h3>
+        <span>This project serves as a foundation for many practical applications:</span>
+        <ul class="list">
+            <li><strong>Basic LED Indicator Systems:</strong>The circuit could be used in signal indicator systems
+             where alternating LEDs indicate different states, such as status lights on devices or warning signals.</li>
+
+            <li><strong>Clock Circuits:</strong>The NE555 timer can be used to generate a pulse output in various clock circuits, 
+                like blinking lights, flashing signals, or even timed delays.</li>
+
+            <li><strong>Power Supply Applications:</strong> The 5V DC power supply can be repurposed to power other 
+                low-voltage electronics, making it a versatile addition to embedded systems.</li>
+
+            <li><strong>Educational Projects:</strong> This project serves as a great educational 
+                demonstration of timer circuits, power supplies, and PCB design.</li>
+        </ul>
+    </section>
+</div>
